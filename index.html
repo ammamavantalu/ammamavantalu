@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ammama Vantalu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins, sans-serif;
+background:#f3e8da;
+color:#4a2c2a;
+}
+
+/* HEADER */
+
+header{
+background:#8b4a2f;
+color:white;
+text-align:center;
+padding:30px 20px;
+}
+
+.logo{
+width:90px;
+margin:auto;
+display:block;
+}
+
+header h1{
+font-family:"Playfair Display",serif;
+margin:10px 0 0;
+font-size:36px;
+}
+
+/* HERO */
+
+.hero{
+background:#e6d2b5;
+text-align:center;
+padding:60px 20px;
+}
+
+.hero h2{
+font-size:30px;
+}
+
+/* SECTION */
+
+.section{
+padding:60px 20px;
+max-width:1100px;
+margin:auto;
+}
+
+.section h2{
+text-align:center;
+margin-bottom:40px;
+font-size:28px;
+}
+
+/* PRODUCTS */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 6px 15px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+border-radius:8px;
+}
+
+select,input{
+margin-top:8px;
+padding:6px;
+}
+
+button{
+background:#c26b3d;
+color:white;
+border:none;
+padding:10px 14px;
+border-radius:6px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#9e5127;
+}
+
+/* CART */
+
+.cart{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#4a2c2a;
+color:white;
+padding:18px;
+border-radius:12px;
+width:240px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+.cart h3{
+margin-top:0;
+}
+
+.cart button{
+width:100%;
+margin-top:10px;
+}
+
+/* REVIEWS */
+
+.reviews{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.review{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 12px rgba(0,0,0,0.1);
+}
+
+/* FESTIVAL */
+
+.festival{
+background:#e6d2b5;
+text-align:center;
+padding:40px 20px;
+}
+
+/* FOOTER */
+
+footer{
+background:#4a2c2a;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:40px;
+}
+
+/* FLOATING WHATSAPP */
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+left:20px;
+background:#25D366;
+color:white;
+padding:14px;
+border-radius:50%;
+font-size:22px;
+text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<!-- Kolam style logo -->
+
+<svg class="logo" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="45" stroke="white" stroke-width="3" fill="none"/>
+<circle cx="50" cy="50" r="30" stroke="white" stroke-width="2" fill="none"/>
+<line x1="50" y1="5" x2="50" y2="95" stroke="white" stroke-width="2"/>
+<line x1="5" y1="50" x2="95" y2="50" stroke="white" stroke-width="2"/>
+</svg>
+
+<h1>Ammama Vantalu</h1>
+<p>Traditional Homemade Telugu Snacks</p>
+
+</header>
+
+<section class="hero">
+
+<h2>Authentic Taste from Ammama's Kitchen</h2>
+
+<p>Handmade traditional Telugu snacks prepared with love and authentic recipes.</p>
+
+</section>
+
+<section class="section">
+
+<h2>Our Snacks</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="https://via.placeholder.com/300">
+<h3>Murukullu</h3>
+<p>500g ₹120</p>
+<input type="number" id="murukullu" value="1" min="1">
+<button onclick="addItem('Murukullu',120,'murukullu')">Add</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/300">
+<h3>Ragi Laddu</h3>
+<select id="ragi">
+<option value="60">250g ₹60</option>
+<option value="120">500g ₹120</option>
+</select>
+<input type="number" id="ragiq" value="1" min="1">
+<button onclick="addSelect('Ragi Laddu','ragi','ragiq')">Add</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/300">
+<h3>Sunundalu</h3>
+<select id="sun">
+<option value="60">250g ₹60</option>
+<option value="120">500g ₹120</option>
+</select>
+<input type="number" id="sunq" value="1" min="1">
+<button onclick="addSelect('Sunundalu','sun','sunq')">Add</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/300">
+<h3>Gavvalu</h3>
+<select id="gav">
+<option value="60">250g ₹60</option>
+<option value="120">500g ₹120</option>
+</select>
+<input type="number" id="gavq" value="1" min="1">
+<button onclick="addSelect('Gavvalu','gav','gavq')">Add</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/300">
+<h3>7 Cups Sweet</h3>
+<select id="cups">
+<option value="60">250g ₹60</option>
+<option value="120">500g ₹120</option>
+</select>
+<input type="number" id="cupsq" value="1" min="1">
+<button onclick="addSelect('7 Cups Sweet','cups','cupsq')">Add</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/300">
+<h3>Gongura Pachadi</h3>
+<select id="gong">
+<option value="80">100g ₹80</option>
+<option value="150">250g ₹150</option>
+<option value="300">500g ₹300</option>
+</select>
+<input type="number" id="gongq" value="1" min="1">
+<button onclick="addSelect('Gongura Pachadi','gong','gongq')">Add</button>
+</div>
+
+</div>
+
+</section>
+
+<section class="festival">
+
+<h2>Festival Specials</h2>
+
+<p>Special snack boxes available for Ugadi, Diwali and Sankranti.</p>
+
+</section>
+
+<section class="section">
+
+<h2>Customer Reviews</h2>
+
+<div class="reviews">
+
+<div class="review">
+⭐️⭐️⭐️⭐️⭐️  
+<p>The murukullu tasted exactly like my grandmother used to make!</p>
+<b>– Priya</b>
+</div>
+
+<div class="review">
+⭐️⭐️⭐️⭐️⭐️  
+<p>Fresh, homemade and authentic. Highly recommend.</p>
+<b>– Rahul</b>
+</div>
+
+<div class="review">
+⭐️⭐️⭐️⭐️⭐️  
+<p>Best gongura pachadi I've had in Bangalore.</p>
+<b>– Sneha</b>
+</div>
+
+</div>
+
+</section>
+
+<div class="cart">
+
+<h3>Cart</h3>
+
+<div id="items"></div>
+
+<p><b>Total: ₹<span id="total">0</span></b></p>
+
+<button onclick="order()">Order via WhatsApp</button>
+
+</div>
+
+<footer>
+
+<p>WhatsApp Orders: 9740999609</p>
+<p>Delivery charges depend on location</p>
+
+</footer>
+
+<a class="whatsapp" href="https://wa.me/919740999609" target="_blank">💬</a>
+
+<script>
+
+let cart=[]
+let total=0
+
+function addItem(name,price,id){
+
+let qty=parseInt(document.getElementById(id).value)
+
+let cost=price*qty
+
+cart.push(name+" x"+qty+" ₹"+cost)
+
+total+=cost
+
+updateCart()
+
+}
+
+function addSelect(name,selectId,qtyId){
+
+let price=parseInt(document.getElementById(selectId).value)
+
+let qty=parseInt(document.getElementById(qtyId).value)
+
+let cost=price*qty
+
+cart.push(name+" x"+qty+" ₹"+cost)
+
+total+=cost
+
+updateCart()
+
+}
+
+function updateCart(){
+
+let html=""
+
+cart.forEach(item=>{
+html+=item+"<br>"
+})
+
+document.getElementById("items").innerHTML=html
+
+document.getElementById("total").innerText=total
+
+}
+
+function order(){
+
+if(cart.length==0){
+alert("Cart empty")
+return
+}
+
+let msg="Hello! I want to order:\n"
+
+cart.forEach(i=>{
+msg+=i+"\n"
+})
+
+msg+="\nTotal: ₹"+total
+
+let url="https://wa.me/919740999609?text="+encodeURIComponent(msg)
+
+window.open(url)
+
+}
+
+</script>
+
+</body>
+</html>
